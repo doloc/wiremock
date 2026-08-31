@@ -1,0 +1,24 @@
+{
+  "mappings": [
+    {
+      "name": "fatal-diagnostic: GET_REPORT ends FATAL with reportDocumentId (one diagnostic fetch expected)",
+      "priority": 5,
+      "request": { "method": "GET", "urlPathPattern": "/reports/2021-06-30/reports/.*" },
+      "response": {
+        "status": 200,
+        "headers": { "Content-Type": "application/json" },
+        "jsonBody": { "reportId": "RPT-1", "processingStatus": "FATAL", "reportDocumentId": "DOC-1" }
+      }
+    },
+    {
+      "name": "fatal-diagnostic: diagnostic document body (overrides base download-file)",
+      "priority": 1,
+      "request": { "method": "GET", "urlPath": "/files/DOC-1" },
+      "response": {
+        "status": 200,
+        "headers": { "Content-Type": "text/plain" },
+        "body": "Report failed: internal error in FBA pipeline"
+      }
+    }
+  ]
+}

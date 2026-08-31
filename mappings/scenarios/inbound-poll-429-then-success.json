@@ -1,0 +1,29 @@
+{
+  "mappings": [
+    {
+      "name": "inbound: first status read is throttled (exercises Penalize + Retry-After)",
+      "priority": 4,
+      "scenarioName": "inboundThrottle",
+      "requiredScenarioState": "Started",
+      "newScenarioState": "recovered",
+      "request": { "method": "GET", "urlPathPattern": "/inbound/fba/2024-03-20/operations/.*" },
+      "response": {
+        "status": 429,
+        "headers": { "Content-Type": "application/json", "Retry-After": "1", "x-amzn-RateLimit-Limit": "2.0" },
+        "jsonBody": { "errors": [{ "code": "QuotaExceeded", "message": "injected 429" }] }
+      }
+    },
+    {
+      "name": "inbound: retry after the 429 sees SUCCESS",
+      "priority": 4,
+      "scenarioName": "inboundThrottle",
+      "requiredScenarioState": "recovered",
+      "request": { "method": "GET", "urlPathPattern": "/inbound/fba/2024-03-20/operations/.*" },
+      "response": {
+        "status": 200,
+        "headers": { "Content-Type": "application/json", "x-amzn-RateLimit-Limit": "2.0" },
+        "jsonBody": { "operationId": "OP-1", "operation": "createInboundPlan", "operationStatus": "SUCCESS", "operationProblems": [] }
+      }
+    }
+  ]
+}

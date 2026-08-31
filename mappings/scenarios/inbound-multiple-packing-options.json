@@ -1,0 +1,19 @@
+{
+  "mappings": [
+    {
+      "name": "inbound: TWO OFFERED packing options — the flow confirms PO-1 (first offered) and logs both candidates with their fees",
+      "priority": 4,
+      "request": { "method": "GET", "urlPathPattern": "/inbound/fba/2024-03-20/inboundPlans/[^/]+/packingOptions" },
+      "response": {
+        "status": 200,
+        "headers": { "Content-Type": "application/json" },
+        "jsonBody": {
+          "packingOptions": [
+            { "packingOptionId": "PO-1", "status": "OFFERED", "packingGroups": ["PG-1"], "fees": [], "discounts": [], "supportedConfigurations": [], "supportedShippingConfigurations": [] },
+            { "packingOptionId": "PO-2", "status": "OFFERED", "packingGroups": ["PG-2"], "fees": [], "discounts": [], "supportedConfigurations": [], "supportedShippingConfigurations": [] }
+          ]
+        }
+      }
+    }
+  ]
+}

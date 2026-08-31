@@ -1,0 +1,14 @@
+{
+  "mappings": [
+    {
+      "name": "inbound: createInboundPlan 500 — a POST, so the client does NOT retry in-process; retry is the asynq task's job and the PENDING operation row is what makes the next attempt reconcile instead of duplicating",
+      "priority": 4,
+      "request": { "method": "POST", "urlPath": "/inbound/fba/2024-03-20/inboundPlans" },
+      "response": {
+        "status": 500,
+        "headers": { "Content-Type": "application/json" },
+        "jsonBody": { "errors": [{ "code": "InternalFailure", "message": "injected 500" }] }
+      }
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "mappings": [
+    {
+      "name": "inbound: operation IN_PROGRESS on the first two reads",
+      "priority": 5,
+      "scenarioName": "inboundOp",
+      "requiredScenarioState": "Started",
+      "newScenarioState": "second",
+      "request": { "method": "GET", "urlPathPattern": "/inbound/fba/2024-03-20/operations/.*" },
+      "response": {
+        "status": 200,
+        "headers": { "Content-Type": "application/json" },
+        "jsonBody": { "operationId": "OP-1", "operation": "createInboundPlan", "operationStatus": "IN_PROGRESS", "operationProblems": [] }
+      }
+    },
+    {
+      "name": "inbound: still IN_PROGRESS",
+      "priority": 5,
+      "scenarioName": "inboundOp",
+      "requiredScenarioState": "second",
+      "newScenarioState": "done",
+      "request": { "method": "GET", "urlPathPattern": "/inbound/fba/2024-03-20/operations/.*" },
+      "response": {
+        "status": 200,
+        "headers": { "Content-Type": "application/json" },
+        "jsonBody": { "operationId": "OP-1", "operation": "createInboundPlan", "operationStatus": "IN_PROGRESS", "operationProblems": [] }
+      }
+    },
+    {
+      "name": "inbound: settles SUCCESS on the third read",
+      "priority": 5,
+      "scenarioName": "inboundOp",
+      "requiredScenarioState": "done",
+      "request": { "method": "GET", "urlPathPattern": "/inbound/fba/2024-03-20/operations/.*" },
+      "response": {
+        "status": 200,
+        "headers": { "Content-Type": "application/json" },
+        "jsonBody": { "operationId": "OP-1", "operation": "createInboundPlan", "operationStatus": "SUCCESS", "operationProblems": [] }
+      }
+    }
+  ]
+}

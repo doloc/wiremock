@@ -1,0 +1,14 @@
+{
+  "mappings": [
+    {
+      "name": "fatal: GET_REPORT ends FATAL, no reportDocumentId (zero document calls expected)",
+      "priority": 5,
+      "request": { "method": "GET", "urlPathPattern": "/reports/2021-06-30/reports/.*" },
+      "response": {
+        "status": 200,
+        "headers": { "Content-Type": "application/json" },
+        "jsonBody": { "reportId": "RPT-1", "processingStatus": "FATAL" }
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "mappings": [
+    {
+      "name": "corrupted-gzip: GET_REPORT DONE immediately",
+      "priority": 5,
+      "request": { "method": "GET", "urlPathPattern": "/reports/2021-06-30/reports/.*" },
+      "response": {
+        "status": 200,
+        "headers": { "Content-Type": "application/json" },
+        "jsonBody": { "reportId": "RPT-1", "processingStatus": "DONE", "reportDocumentId": "DOC-1" }
+      }
+    },
+    {
+      "name": "corrupted-gzip: document claims GZIP compression",
+      "priority": 1,
+      "request": { "method": "GET", "urlPathPattern": "/reports/2021-06-30/documents/.*" },
+      "response": {
+        "status": 200,
+        "headers": { "Content-Type": "application/json" },
+        "body": "{\"reportDocumentId\":\"DOC-1\",\"url\":\"{{request.baseUrl}}/files/DOC-1\",\"compressionAlgorithm\":\"GZIP\"}",
+        "transformers": ["response-template"]
+      }
+    },
+    {
+      "name": "corrupted-gzip: file bytes are not a gzip stream (base64 of plain text)",
+      "priority": 1,
+      "request": { "method": "GET", "urlPath": "/files/DOC-1" },
+      "response": {
+        "status": 200,
+        "headers": { "Content-Type": "application/octet-stream" },
+        "base64Body": "bm90LWEtZ3ppcC1zdHJlYW0tZ2FyYmFnZS1ieXRlcw=="
+      }
+    }
+  ]
+}

@@ -1,0 +1,235 @@
+{
+  "mappings": [
+    {
+      "name": "long-processing: poll IN_PROGRESS (Started)",
+      "priority": 5,
+      "scenarioName": "report",
+      "requiredScenarioState": "Started",
+      "request": {
+        "method": "GET",
+        "urlPathPattern": "/reports/2021-06-30/reports/.*"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "jsonBody": {
+          "reportId": "RPT-1",
+          "processingStatus": "IN_PROGRESS"
+        }
+      },
+      "newScenarioState": "p2"
+    },
+    {
+      "name": "long-processing: poll IN_PROGRESS (p2)",
+      "priority": 5,
+      "scenarioName": "report",
+      "requiredScenarioState": "p2",
+      "request": {
+        "method": "GET",
+        "urlPathPattern": "/reports/2021-06-30/reports/.*"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "jsonBody": {
+          "reportId": "RPT-1",
+          "processingStatus": "IN_PROGRESS"
+        }
+      },
+      "newScenarioState": "p3"
+    },
+    {
+      "name": "long-processing: poll IN_PROGRESS (p3)",
+      "priority": 5,
+      "scenarioName": "report",
+      "requiredScenarioState": "p3",
+      "request": {
+        "method": "GET",
+        "urlPathPattern": "/reports/2021-06-30/reports/.*"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "jsonBody": {
+          "reportId": "RPT-1",
+          "processingStatus": "IN_PROGRESS"
+        }
+      },
+      "newScenarioState": "p4"
+    },
+    {
+      "name": "long-processing: poll IN_PROGRESS (p4)",
+      "priority": 5,
+      "scenarioName": "report",
+      "requiredScenarioState": "p4",
+      "request": {
+        "method": "GET",
+        "urlPathPattern": "/reports/2021-06-30/reports/.*"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "jsonBody": {
+          "reportId": "RPT-1",
+          "processingStatus": "IN_PROGRESS"
+        }
+      },
+      "newScenarioState": "p5"
+    },
+    {
+      "name": "long-processing: poll IN_PROGRESS (p5)",
+      "priority": 5,
+      "scenarioName": "report",
+      "requiredScenarioState": "p5",
+      "request": {
+        "method": "GET",
+        "urlPathPattern": "/reports/2021-06-30/reports/.*"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "jsonBody": {
+          "reportId": "RPT-1",
+          "processingStatus": "IN_PROGRESS"
+        }
+      },
+      "newScenarioState": "p6"
+    },
+    {
+      "name": "long-processing: poll IN_PROGRESS (p6)",
+      "priority": 5,
+      "scenarioName": "report",
+      "requiredScenarioState": "p6",
+      "request": {
+        "method": "GET",
+        "urlPathPattern": "/reports/2021-06-30/reports/.*"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "jsonBody": {
+          "reportId": "RPT-1",
+          "processingStatus": "IN_PROGRESS"
+        }
+      },
+      "newScenarioState": "p7"
+    },
+    {
+      "name": "long-processing: poll IN_PROGRESS (p7)",
+      "priority": 5,
+      "scenarioName": "report",
+      "requiredScenarioState": "p7",
+      "request": {
+        "method": "GET",
+        "urlPathPattern": "/reports/2021-06-30/reports/.*"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "jsonBody": {
+          "reportId": "RPT-1",
+          "processingStatus": "IN_PROGRESS"
+        }
+      },
+      "newScenarioState": "p8"
+    },
+    {
+      "name": "long-processing: poll IN_PROGRESS (p8)",
+      "priority": 5,
+      "scenarioName": "report",
+      "requiredScenarioState": "p8",
+      "request": {
+        "method": "GET",
+        "urlPathPattern": "/reports/2021-06-30/reports/.*"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "jsonBody": {
+          "reportId": "RPT-1",
+          "processingStatus": "IN_PROGRESS"
+        }
+      },
+      "newScenarioState": "p9"
+    },
+    {
+      "name": "long-processing: poll IN_PROGRESS (p9)",
+      "priority": 5,
+      "scenarioName": "report",
+      "requiredScenarioState": "p9",
+      "request": {
+        "method": "GET",
+        "urlPathPattern": "/reports/2021-06-30/reports/.*"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "jsonBody": {
+          "reportId": "RPT-1",
+          "processingStatus": "IN_PROGRESS"
+        }
+      },
+      "newScenarioState": "p10"
+    },
+    {
+      "name": "long-processing: poll IN_PROGRESS (p10)",
+      "priority": 5,
+      "scenarioName": "report",
+      "requiredScenarioState": "p10",
+      "request": {
+        "method": "GET",
+        "urlPathPattern": "/reports/2021-06-30/reports/.*"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "jsonBody": {
+          "reportId": "RPT-1",
+          "processingStatus": "IN_PROGRESS"
+        }
+      },
+      "newScenarioState": "p11"
+    },
+    {
+      "name": "long-processing: poll 11 DONE",
+      "priority": 5,
+      "scenarioName": "report",
+      "requiredScenarioState": "p11",
+      "request": {
+        "method": "GET",
+        "urlPathPattern": "/reports/2021-06-30/reports/.*"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "jsonBody": {
+          "reportId": "RPT-1",
+          "processingStatus": "DONE",
+          "reportDocumentId": "DOC-1"
+        }
+      }
+    }
+  ]
+}

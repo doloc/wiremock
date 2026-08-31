@@ -1,0 +1,14 @@
+{
+  "mappings": [
+    {
+      "name": "create-500-always: CREATE_REPORT always 500 (burns all asynq attempts → SyncFailed alert)",
+      "priority": 1,
+      "request": { "method": "POST", "urlPath": "/reports/2021-06-30/reports" },
+      "response": {
+        "status": 500,
+        "headers": { "Content-Type": "application/json" },
+        "jsonBody": { "errors": [{ "code": "InternalFailure", "message": "injected create 500" }] }
+      }
+    }
+  ]
+}

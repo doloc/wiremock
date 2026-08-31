@@ -1,0 +1,26 @@
+{
+  "mappings": [
+    {
+      "name": "inbound: setPackingInformation operation FAILED — terminal, must NOT poll to timeout",
+      "priority": 4,
+      "request": { "method": "GET", "urlPathPattern": "/inbound/fba/2024-03-20/operations/.*" },
+      "response": {
+        "status": 200,
+        "headers": { "Content-Type": "application/json" },
+        "jsonBody": {
+          "operationId": "OP-SETPACK",
+          "operation": "setPackingInformation",
+          "operationStatus": "FAILED",
+          "operationProblems": [
+            {
+              "code": "INVALID_INPUT",
+              "message": "Could not match input arguments",
+              "details": "packageGroupings[0].boxes[0]",
+              "severity": "ERROR"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

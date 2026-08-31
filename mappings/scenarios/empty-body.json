@@ -1,0 +1,24 @@
+{
+  "mappings": [
+    {
+      "name": "empty-body: GET_REPORT DONE immediately",
+      "priority": 5,
+      "request": { "method": "GET", "urlPathPattern": "/reports/2021-06-30/reports/.*" },
+      "response": {
+        "status": 200,
+        "headers": { "Content-Type": "application/json" },
+        "jsonBody": { "reportId": "RPT-1", "processingStatus": "DONE", "reportDocumentId": "DOC-1" }
+      }
+    },
+    {
+      "name": "empty-body: 0-byte download file (parse tsv: empty document — fails BOTH jobs)",
+      "priority": 1,
+      "request": { "method": "GET", "urlPath": "/files/DOC-1" },
+      "response": {
+        "status": 200,
+        "headers": { "Content-Type": "text/tab-separated-values" },
+        "body": ""
+      }
+    }
+  ]
+}

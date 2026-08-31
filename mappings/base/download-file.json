@@ -1,0 +1,14 @@
+{
+  "mappings": [
+    {
+      "name": "base: DOWNLOAD_REPORT_FILE (__FIXTURE__ substituted by the harness before import)",
+      "priority": 10,
+      "request": { "method": "GET", "urlPath": "/files/DOC-1" },
+      "response": {
+        "status": 200,
+        "headers": { "Content-Type": "text/tab-separated-values" },
+        "bodyFileName": "__FIXTURE__"
+      }
+    }
+  ]
+}

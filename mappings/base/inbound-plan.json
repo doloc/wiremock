@@ -1,0 +1,212 @@
+{
+  "mappings": [
+    {
+      "name": "base: CREATE_INBOUND_PLAN 202 (returns inboundPlanId AND operationId)",
+      "priority": 10,
+      "request": {
+        "method": "POST",
+        "urlPath": "/inbound/fba/2024-03-20/inboundPlans"
+      },
+      "response": {
+        "status": 202,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "jsonBody": {
+          "inboundPlanId": "IP-1",
+          "operationId": "OP-CREATE"
+        }
+      }
+    },
+    {
+      "name": "base: GET_INBOUND_OPERATION_STATUS -> SUCCESS (echoes the polled operationId)",
+      "priority": 10,
+      "request": {
+        "method": "GET",
+        "urlPathPattern": "/inbound/fba/2024-03-20/operations/.*"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "jsonBody": {
+          "operationId": "{{request.pathSegments.[4]}}",
+          "operation": "{{request.pathSegments.[4]}}",
+          "operationStatus": "SUCCESS",
+          "operationProblems": []
+        },
+        "transformers": [
+          "response-template"
+        ]
+      }
+    },
+    {
+      "name": "base: GENERATE_PACKING_OPTIONS 202",
+      "priority": 10,
+      "request": {
+        "method": "POST",
+        "urlPathPattern": "/inbound/fba/2024-03-20/inboundPlans/[^/]+/packingOptions"
+      },
+      "response": {
+        "status": 202,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "jsonBody": {
+          "operationId": "OP-GENPACK"
+        }
+      }
+    },
+    {
+      "name": "base: LIST_PACKING_OPTIONS — exactly one OFFERED option, one packing group",
+      "priority": 10,
+      "request": {
+        "method": "GET",
+        "urlPathPattern": "/inbound/fba/2024-03-20/inboundPlans/[^/]+/packingOptions"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "jsonBody": {
+          "packingOptions": [
+            {
+              "packingOptionId": "PO-1",
+              "status": "OFFERED",
+              "packingGroups": [
+                "PG-1"
+              ],
+              "fees": [],
+              "discounts": [],
+              "supportedConfigurations": [],
+              "supportedShippingConfigurations": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "base: LIST_PACKING_GROUP_ITEMS",
+      "priority": 10,
+      "request": {
+        "method": "GET",
+        "urlPathPattern": "/inbound/fba/2024-03-20/inboundPlans/[^/]+/packingGroups/[^/]+/items"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "jsonBody": {
+          "items": [
+            {
+              "msku": "QE-SKU-1",
+              "fnsku": "X001",
+              "asin": "B0001",
+              "quantity": 7,
+              "labelOwner": "SELLER",
+              "prepInstructions": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "base: CONFIRM_PACKING_OPTION 202",
+      "priority": 10,
+      "request": {
+        "method": "POST",
+        "urlPathPattern": "/inbound/fba/2024-03-20/inboundPlans/[^/]+/packingOptions/[^/]+/confirmation"
+      },
+      "response": {
+        "status": 202,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "jsonBody": {
+          "operationId": "OP-CONFIRM"
+        }
+      }
+    },
+    {
+      "name": "base: SET_PACKING_INFORMATION 202",
+      "priority": 10,
+      "request": {
+        "method": "POST",
+        "urlPathPattern": "/inbound/fba/2024-03-20/inboundPlans/[^/]+/packingInformation"
+      },
+      "response": {
+        "status": 202,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "jsonBody": {
+          "operationId": "OP-SETPACK"
+        }
+      }
+    },
+    {
+      "name": "base: GENERATE_PLACEMENT_OPTIONS 202",
+      "priority": 10,
+      "request": {
+        "method": "POST",
+        "urlPathPattern": "/inbound/fba/2024-03-20/inboundPlans/[^/]+/placementOptions"
+      },
+      "response": {
+        "status": 202,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "jsonBody": {
+          "operationId": "OP-GENPLACE"
+        }
+      }
+    },
+    {
+      "name": "base: LIST_PLACEMENT_OPTIONS",
+      "priority": 10,
+      "request": {
+        "method": "GET",
+        "urlPathPattern": "/inbound/fba/2024-03-20/inboundPlans/[^/]+/placementOptions"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "jsonBody": {
+          "placementOptions": [
+            {
+              "placementOptionId": "PL-1",
+              "status": "OFFERED",
+              "shipmentIds": [
+                "SH-1"
+              ],
+              "fees": [],
+              "discounts": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "base: LIST_INBOUND_PLANS (recovery lookup) — empty by default",
+      "priority": 10,
+      "request": {
+        "method": "GET",
+        "urlPath": "/inbound/fba/2024-03-20/inboundPlans"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "jsonBody": {
+          "inboundPlans": []
+        }
+      }
+    }
+  ]
+}

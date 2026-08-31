@@ -1,0 +1,55 @@
+{
+  "mappings": [
+    {
+      "name": "poll-429-then-doc-500: GET_REPORT 429 (retried in-process with backoff, same attempt)",
+      "priority": 5,
+      "scenarioName": "report",
+      "requiredScenarioState": "Started",
+      "newScenarioState": "done",
+      "request": { "method": "GET", "urlPathPattern": "/reports/2021-06-30/reports/.*" },
+      "response": {
+        "status": 429,
+        "headers": { "Content-Type": "application/json", "x-amzn-RateLimit-Limit": "0.0222" },
+        "jsonBody": { "errors": [{ "code": "QuotaExceeded", "message": "injected 429" }] }
+      }
+    },
+    {
+      "name": "poll-429-then-doc-500: GET_REPORT DONE after the 429",
+      "priority": 5,
+      "scenarioName": "report",
+      "requiredScenarioState": "done",
+      "request": { "method": "GET", "urlPathPattern": "/reports/2021-06-30/reports/.*" },
+      "response": {
+        "status": 200,
+        "headers": { "Content-Type": "application/json" },
+        "jsonBody": { "reportId": "RPT-1", "processingStatus": "DONE", "reportDocumentId": "DOC-1" }
+      }
+    },
+    {
+      "name": "poll-429-then-doc-500: GET_REPORT_DOCUMENT 500 (retried in-process — 5xx on GET)",
+      "priority": 1,
+      "scenarioName": "document",
+      "requiredScenarioState": "Started",
+      "newScenarioState": "ok",
+      "request": { "method": "GET", "urlPathPattern": "/reports/2021-06-30/documents/.*" },
+      "response": {
+        "status": 500,
+        "headers": { "Content-Type": "application/json" },
+        "jsonBody": { "errors": [{ "code": "InternalFailure", "message": "injected doc 500" }] }
+      }
+    },
+    {
+      "name": "poll-429-then-doc-500: GET_REPORT_DOCUMENT recovers on the in-process retry",
+      "priority": 1,
+      "scenarioName": "document",
+      "requiredScenarioState": "ok",
+      "request": { "method": "GET", "urlPathPattern": "/reports/2021-06-30/documents/.*" },
+      "response": {
+        "status": 200,
+        "headers": { "Content-Type": "application/json" },
+        "body": "{\"reportDocumentId\":\"DOC-1\",\"url\":\"{{request.baseUrl}}/files/DOC-1\"}",
+        "transformers": ["response-template"]
+      }
+    }
+  ]
+}

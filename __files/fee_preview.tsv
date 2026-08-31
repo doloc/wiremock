@@ -1,0 +1,3 @@
+sku	fnsku	asin	product-name	product-group	brand	fulfilled-by	has-local-inventory	your-price	sales-price	longest-side	median-side	shortest-side	length-and-girth	unit-of-dimension	item-package-weight	unit-of-weight	product-size-weight-band	currency	estimated-fee-total	estimated-referral-fee-per-unit	estimated-variable-closing-fee	estimated-order-handling-fee-per-order	estimated-pick-pack-fee-per-unit	estimated-weight-handling-fee-per-unit	expected-fulfillment-fee-per-unit
+SKU-1	X001AAAAAA	B001	Alpha Tee	apparel	Crossian	AMAZON	true	$1,234.56		14.5	10.2	2.1	35.0	inches	0.85	pounds	Large standard-size	USD	9.61	5.19	0.00	0.00			4.42
+SKU-2		B002	Beta Tee	apparel	Crossian	AMAZON	false	19.99									USD

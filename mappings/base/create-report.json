@@ -1,0 +1,14 @@
+{
+  "mappings": [
+    {
+      "name": "base: CREATE_REPORT 202",
+      "priority": 10,
+      "request": { "method": "POST", "urlPath": "/reports/2021-06-30/reports" },
+      "response": {
+        "status": 202,
+        "headers": { "Content-Type": "application/json" },
+        "jsonBody": { "reportId": "RPT-1" }
+      }
+    }
+  ]
+}

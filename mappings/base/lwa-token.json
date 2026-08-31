@@ -1,0 +1,14 @@
+{
+  "mappings": [
+    {
+      "name": "base: LWA token exchange",
+      "priority": 10,
+      "request": { "method": "POST", "urlPath": "/auth/o2/token" },
+      "response": {
+        "status": 200,
+        "headers": { "Content-Type": "application/json" },
+        "jsonBody": { "access_token": "wm-test-token", "token_type": "bearer", "expires_in": 3600 }
+      }
+    }
+  ]
+}

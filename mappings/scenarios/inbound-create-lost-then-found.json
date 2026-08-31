@@ -1,0 +1,28 @@
+{
+  "mappings": [
+    {
+      "name": "inbound: createInboundPlan 500 (the response the client never gets) — pair with the listing below to exercise adopt-on-recovery",
+      "priority": 3,
+      "request": { "method": "POST", "urlPath": "/inbound/fba/2024-03-20/inboundPlans" },
+      "response": {
+        "status": 500,
+        "headers": { "Content-Type": "application/json" },
+        "jsonBody": { "errors": [{ "code": "InternalFailure", "message": "response lost" }] }
+      }
+    },
+    {
+      "name": "inbound: LIST_INBOUND_PLANS shows the plan Amazon did create, named from the request code",
+      "priority": 3,
+      "request": { "method": "GET", "urlPath": "/inbound/fba/2024-03-20/inboundPlans" },
+      "response": {
+        "status": 200,
+        "headers": { "Content-Type": "application/json" },
+        "jsonBody": {
+          "inboundPlans": [
+            { "inboundPlanId": "IP-ORPHAN", "name": "WH Transfer QE_Amazon_01Jan26", "status": "ACTIVE", "createdAt": "2026-01-01T00:00:00Z" }
+          ]
+        }
+      }
+    }
+  ]
+}

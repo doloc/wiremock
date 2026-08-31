@@ -1,0 +1,29 @@
+{
+  "mappings": [
+    {
+      "name": "poll-500-then-done: first GET_REPORT 500 (retried in-process — 5xx on GET, same attempt)",
+      "priority": 5,
+      "scenarioName": "report",
+      "requiredScenarioState": "Started",
+      "newScenarioState": "recovered",
+      "request": { "method": "GET", "urlPathPattern": "/reports/2021-06-30/reports/.*" },
+      "response": {
+        "status": 500,
+        "headers": { "Content-Type": "application/json" },
+        "jsonBody": { "errors": [{ "code": "InternalFailure", "message": "injected 500" }] }
+      }
+    },
+    {
+      "name": "poll-500-then-done: in-process retry sees DONE",
+      "priority": 5,
+      "scenarioName": "report",
+      "requiredScenarioState": "recovered",
+      "request": { "method": "GET", "urlPathPattern": "/reports/2021-06-30/reports/.*" },
+      "response": {
+        "status": 200,
+        "headers": { "Content-Type": "application/json" },
+        "jsonBody": { "reportId": "RPT-1", "processingStatus": "DONE", "reportDocumentId": "DOC-1" }
+      }
+    }
+  ]
+}

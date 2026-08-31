@@ -1,0 +1,28 @@
+{
+  "mappings": [
+    {
+      "name": "inbound: list operations echo a CONSTANT paginationToken — Amazon's real sandbox behaviour; the client must refuse, not spin",
+      "priority": 3,
+      "request": {
+        "method": "GET",
+        "urlPathPattern": "/inbound/fba/2024-03-20/inboundPlans/[^/]+/packingOptions"
+      },
+      "response": {
+        "status": 200,
+        "headers": { "Content-Type": "application/json" },
+        "jsonBody": {
+          "packingOptions": [
+            {
+              "packingOptionId": "po1234abcd-1234-abcd-5678-1234abcd5678",
+              "status": "OFFERED",
+              "packingGroups": ["pg1234abcd-1234-abcd-5678-1234abcd5678"],
+              "fees": [], "discounts": [],
+              "supportedConfigurations": [], "supportedShippingConfigurations": []
+            }
+          ],
+          "pagination": { "nextToken": "nextPaginationToken" }
+        }
+      }
+    }
+  ]
+}

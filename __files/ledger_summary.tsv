@@ -1,0 +1,4 @@
+Date	FNSKU	ASIN	MSKU	Title	Disposition	StartingWarehouseBalance	InTransitBetweenWarehouses	Receipts	CustomerShipments	CustomerReturns	VendorReturns	WarehouseTransferIn/Out	Found	Lost	Damaged	Disposed	OtherEvents	EndingWarehouseBalance	UnknownEvents	Location
+__D2__	F1	B01	SKU-1	Alpha	SELLABLE	150	5	25	30	3	0	2	1	0	0	0	0	149	0	ONT8
+__D1__	F1	B01	SKU-1	Alpha	SELLABLE	149		10	12		0	0	0	0	0	0	0	147	0
+	F9	B09	SKU-9	Bad	SELLABLE	1	1	1	1	1	1	1	1	1	1	1	1	1	1	XX9

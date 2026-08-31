@@ -1,0 +1,39 @@
+{
+  "mappings": [
+    {
+      "name": "create-500-then-ok: CREATE_REPORT 500 on first attempt (fails the task — asynq retries)",
+      "priority": 1,
+      "scenarioName": "create",
+      "requiredScenarioState": "Started",
+      "newScenarioState": "ok",
+      "request": { "method": "POST", "urlPath": "/reports/2021-06-30/reports" },
+      "response": {
+        "status": 500,
+        "headers": { "Content-Type": "application/json" },
+        "jsonBody": { "errors": [{ "code": "InternalFailure", "message": "injected create 500" }] }
+      }
+    },
+    {
+      "name": "create-500-then-ok: CREATE_REPORT succeeds from attempt 2",
+      "priority": 1,
+      "scenarioName": "create",
+      "requiredScenarioState": "ok",
+      "request": { "method": "POST", "urlPath": "/reports/2021-06-30/reports" },
+      "response": {
+        "status": 202,
+        "headers": { "Content-Type": "application/json" },
+        "jsonBody": { "reportId": "RPT-1" }
+      }
+    },
+    {
+      "name": "create-500-then-ok: GET_REPORT DONE immediately",
+      "priority": 5,
+      "request": { "method": "GET", "urlPathPattern": "/reports/2021-06-30/reports/.*" },
+      "response": {
+        "status": 200,
+        "headers": { "Content-Type": "application/json" },
+        "jsonBody": { "reportId": "RPT-1", "processingStatus": "DONE", "reportDocumentId": "DOC-1" }
+      }
+    }
+  ]
+}

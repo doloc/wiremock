@@ -1,0 +1,15 @@
+{
+  "mappings": [
+    {
+      "name": "base: GET_REPORT_DOCUMENT (url templated to this host)",
+      "priority": 10,
+      "request": { "method": "GET", "urlPathPattern": "/reports/2021-06-30/documents/.*" },
+      "response": {
+        "status": 200,
+        "headers": { "Content-Type": "application/json" },
+        "body": "{\"reportDocumentId\":\"DOC-1\",\"url\":\"{{request.baseUrl}}/files/DOC-1\"}",
+        "transformers": ["response-template"]
+      }
+    }
+  ]
+}
