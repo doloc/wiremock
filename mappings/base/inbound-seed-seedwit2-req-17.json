@@ -1,0 +1,36 @@
+{
+  "mappings": [
+    {
+      "name": "seed SEEDWIT2-REQ-17: listPackingGroupItems with the REAL mskus of that request",
+      "priority": 4,
+      "request": {
+        "method": "GET",
+        "urlPathPattern": "/inbound/fba/2024-03-20/inboundPlans/[^/]+/packingGroups/[^/]+/items"
+      },
+      "response": {
+        "status": 200,
+        "headers": { "Content-Type": "application/json" },
+        "jsonBody": {
+          "items": [
+            {
+              "msku": "SEED2-BEAR_LABEL_AUTO23755_165122",
+              "fnsku": "X009DBE387",
+              "asin": "B0SEEDBEAR01",
+              "quantity": 500,
+              "labelOwner": "SELLER",
+              "prepInstructions": []
+            },
+            {
+              "msku": "SEED2-PRODUCT_LABEL_BRA___MAI_1112_167132",
+              "fnsku": "X000905FD2",
+              "asin": "B0SEEDBRA002",
+              "quantity": 400,
+              "labelOwner": "SELLER",
+              "prepInstructions": []
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
